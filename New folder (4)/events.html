@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events — Kosovo Future</title>
+    <meta name="description" content="Hackathons, conferences, meetups and workshops connecting Kosovo's growing tech community. Find your next event and be part of the movement.">
+    <meta property="og:title" content="Events — Kosovo Future">
+    <meta property="og:type" content="website">
+    <link rel="shortcut icon" type="x-icon" href="Flag_of_Kosovo.svg (2).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){ var t=localStorage.getItem('kf-theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();</script>
+    <style>
+        .events-hero { padding: 160px 2rem 80px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .events-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -2px; margin-bottom: 18px; }
+        .events-hero p { color: var(--secondary-text); font-size: 1.1rem; line-height: 1.8; }
+
+        .featured-event {
+            max-width: 1200px; margin: 0 auto 80px; padding: 0 2rem;
+        }
+        .featured-card {
+            display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,229,255,0.08), rgba(240,180,41,0.06));
+            border: 1px solid var(--border-color);
+        }
+        .fc-img {
+            background: linear-gradient(135deg, #0a1f3d 0%, #0d2a4a 100%);
+            min-height: 340px; display: flex; align-items: center; justify-content: center;
+            font-size: 7rem; position: relative; overflow: hidden;
+        }
+        .fc-img::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(0,229,255,0.15), transparent 70%); }
+        .fc-content { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+        .fc-type { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 30px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; color: var(--gold); background: rgba(240,180,41,0.12); border: 1px solid rgba(240,180,41,0.3); }
+        .fc-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 14px; }
+        .fc-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
+        .fc-meta span { display: flex; align-items: center; gap: 8px; color: var(--secondary-text); font-size: 0.9rem; }
+        .fc-meta i { color: var(--accent); }
+        .fc-desc { color: var(--secondary-text); line-height: 1.8; margin-bottom: 28px; }
+        .btn-event { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 50px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #060e1f; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.5px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 6px 22px var(--gold-glow); }
+        .btn-event:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(240,180,41,0.45); }
+        .btn-event-outline { background: transparent; color: var(--accent); border: 1px solid rgba(0,229,255,0.4); box-shadow: none; }
+        .btn-event-outline:hover { background: rgba(0,229,255,0.08); border-color: var(--accent); }
+
+        .events-filter { max-width: 1200px; margin: 0 auto 40px; padding: 0 2rem; display: flex; gap: 12px; flex-wrap: wrap; }
+        .ef-btn { padding: 9px 20px; border-radius: 50px; border: 1px solid var(--panel-border); background: var(--card-bg); color: var(--secondary-text); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+        .ef-btn:hover, .ef-btn.active { background: linear-gradient(135deg, rgba(240,180,41,0.18), rgba(0,229,255,0.1)); color: var(--gold); border-color: rgba(240,180,41,0.4); }
+
+        .events-grid { max-width: 1200px; margin: 0 auto; padding: 0 2rem 100px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .ev-card {
+            background: var(--card-bg); border: 1px solid var(--panel-border); border-radius: 22px; padding: 28px;
+            backdrop-filter: blur(14px); transition: all 0.35s ease; position: relative; overflow: hidden;
+        }
+        .ev-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--accent)); transform: scaleX(0); transition: transform 0.4s ease; }
+        .ev-card:hover::after { transform: scaleX(1); }
+        .ev-card:hover { transform: translateY(-8px); border-color: rgba(240,180,41,0.4); box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
+        .ev-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+        .ev-emoji { font-size: 2.2rem; }
+        .ev-type { font-size: 0.68rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .ev-type.hackathon { color: var(--accent); background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3); }
+        .ev-type.conference { color: var(--gold); background: rgba(240,180,41,0.1); border: 1px solid rgba(240,180,41,0.3); }
+        .ev-type.meetup { color: #a78bfa; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); }
+        .ev-type.workshop { color: #34d399; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); }
+        .ev-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+        .ev-info { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .ev-info span { display: flex; align-items: center; gap: 10px; color: var(--secondary-text); font-size: 0.85rem; }
+        .ev-info i { color: var(--accent); width: 16px; }
+        .ev-footer { display: flex; align-items: center; justify-content: space-between; }
+        .ev-spots { font-size: 0.78rem; color: var(--secondary-text); }
+        .ev-spots b { color: var(--gold); }
+        .ev-reg { padding: 9px 20px; border-radius: 50px; border: 1px solid rgba(0,229,255,0.35); color: var(--accent); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.25s ease; background: none; letter-spacing: 0.3px; }
+        .ev-reg:hover { background: rgba(0,229,255,0.1); }
+
+        @media (max-width: 768px) { .featured-card { grid-template-columns: 1fr; } .fc-img { min-height: 220px; } .fc-content { padding: 30px 24px; } }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"><div class="gradient-1"></div><div class="gradient-2"></div><div class="gradient-3"></div></div>
+    <div class="cursor"></div><div class="cursor-trail"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">
+                <svg class="stage" viewBox="0 0 98 108"><mask id="m"><rect width="10" height="10" fill="white"/></mask><g class="col"><g class="box" mask="url(#m)"><circle cx="5" cy="5" r="5"/></g></g></svg>
+                <span>Kosova</span>
+            </a></div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="project.html" class="nav-link">PROJECTS</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="events.html" class="nav-link active" style="color:var(--gold)">EVENTS</a></li>
+                <li><a href="startups.html" class="nav-link">STARTUPS</a></li>
+                <li><a href="jobs.html" class="nav-link">JOBS</a></li>
+                <li><a href="future.html" class="nav-link">FUTURE</a></li>
+                <li><button id="langToggle" onclick="toggleLang()" class="nav-icon-btn">🇽🇰 SQ</button></li>
+                <li><button id="themeToggle" onclick="toggleTheme()" class="nav-icon-btn"><i class="fa-solid fa-moon"></i></button></li>
+                <li><a href="sign.html" class="cta-btn" id="joinBtn">Join</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="events-hero">
+        <span class="page-badge"><span class="dot"></span> Community Events</span>
+        <h1>Kosovo Tech <span style="background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Events</span></h1>
+        <p>Hackathons, conferences, meetups and workshops connecting Kosovo's growing tech community. Find your next event and be part of the movement.</p>
+    </section>
+
+    <!-- Featured -->
+    <div class="featured-event">
+        <div class="featured-card">
+            <div class="fc-img">🎤</div>
+            <div class="fc-content">
+                <span class="fc-type"><i class="fa-solid fa-fire"></i> Featured · Conference</span>
+                <h2 class="fc-title">DOKU:TECH 2026 — "The Future is Calling"</h2>
+                <div class="fc-meta">
+                    <span><i class="fa-solid fa-calendar"></i> October 23–24, 2026</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Prizren, Kosovo · DokuFest</span>
+                    <span><i class="fa-solid fa-users"></i> 25,000+ attendees</span>
+                </div>
+                <p class="fc-desc">The Balkans' premier technology conference, hosted during DokuFest in Prizren. Across 11 editions it has gathered 25,000+ attendees and 90+ world-renowned speakers — including OpenAI's Mira Murati. The 2026 theme explores the opportunities and threats of AI and Data.</p>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                    <a class="btn-event" href="https://doku.tech" target="_blank" rel="noopener"><i class="fa-solid fa-ticket"></i> Get Tickets</a>
+                    <a class="btn-event btn-event-outline" href="https://doku.tech/about/" target="_blank" rel="noopener"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="events-filter">
+        <button class="ef-btn active" onclick="filterEvents('all',this)">All Events</button>
+        <button class="ef-btn" onclick="filterEvents('hackathon',this)">🏆 Hackathons</button>
+        <button class="ef-btn" onclick="filterEvents('conference',this)">🎤 Conferences</button>
+        <button class="ef-btn" onclick="filterEvents('meetup',this)">🤝 Meetups</button>
+        <button class="ef-btn" onclick="filterEvents('workshop',this)">🛠 Workshops</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="events-grid">
+        <div class="ev-card" data-type="conference">
+            <div class="ev-header"><span class="ev-emoji">🚀</span><span class="ev-type conference">Forum</span></div>
+            <div class="ev-title">Kosovo Startup Ecosystem Forum</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> January 2026</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prishtina, Kosovo</span>
+                <span><i class="fa-solid fa-users"></i> Founders &amp; investors</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots">Early-stage &amp; ecosystem</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+
+        <div class="ev-card" data-type="hackathon">
+            <div class="ev-header"><span class="ev-emoji">⚡</span><span class="ev-type hackathon">Hackathon</span></div>
+            <div class="ev-title">ICK Hackathon &amp; Demo Day</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> Recurring · 2026</span>
+                <span><i class="fa-solid fa-location-dot"></i> Innovation Centre Kosovo</span>
+                <span><i class="fa-solid fa-building"></i> Hosted by ICK</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots"><b>450+</b> startups backed</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+
+        <div class="ev-card" data-type="conference">
+            <div class="ev-header"><span class="ev-emoji">📊</span><span class="ev-type conference">Conference</span></div>
+            <div class="ev-title">STIKK Annual ICT Conference</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> Autumn 2026</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prishtina, Kosovo</span>
+                <span><i class="fa-solid fa-building"></i> Kosovo ICT Association</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots">Industry &amp; policy</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+
+        <div class="ev-card" data-type="workshop">
+            <div class="ev-header"><span class="ev-emoji">👩‍💻</span><span class="ev-type workshop">Workshop</span></div>
+            <div class="ev-title">Girls Coding Kosova — Code Workshop</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> Monthly</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prishtina, Kosovo</span>
+                <span><i class="fa-solid fa-venus"></i> Women in tech</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots"><b>Free</b> · Open to all</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+
+        <div class="ev-card" data-type="meetup">
+            <div class="ev-header"><span class="ev-emoji">🤝</span><span class="ev-type meetup">Meetup</span></div>
+            <div class="ev-title">Prishtina Hackerspace Open Night</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> Weekly</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prishtina, Kosovo</span>
+                <span><i class="fa-solid fa-clock"></i> Evenings</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots"><b>Free</b> · Community-run</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+
+        <div class="ev-card" data-type="meetup">
+            <div class="ev-header"><span class="ev-emoji">🌍</span><span class="ev-type meetup">Meetup</span></div>
+            <div class="ev-title">Open Data Kosovo — Civic Tech Meetup</div>
+            <div class="ev-info">
+                <span><i class="fa-solid fa-calendar"></i> 2026</span>
+                <span><i class="fa-solid fa-location-dot"></i> Prishtina, Kosovo</span>
+                <span><i class="fa-solid fa-database"></i> Data &amp; transparency</span>
+            </div>
+            <div class="ev-footer"><span class="ev-spots">Open to the public</span><button class="ev-reg">Learn more →</button></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="fx.js"></script>
+    <script src="global.js"></script>
+    <script>
+        function filterEvents(type, btn) {
+            document.querySelectorAll('.ef-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.ev-card').forEach(card => {
+                const show = type === 'all' || card.dataset.type === type;
+                card.style.display = show ? 'block' : 'none';
+                if (show) setTimeout(() => { card.style.opacity = '1'; card.style.transform = ''; }, 50);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+  "pillars": [
+    {
+      "id": 1,
+      "number": "01",
+      "title": "EDUCATION",
+      "icon": "🎓",
+      "description": "World-class education for a new generation of leaders. Building the skills and knowledge needed for tomorrow's innovators."
+    },
+    {
+      "id": 2,
+      "number": "02",
+      "title": "INNOVATION",
+      "icon": "💡",
+      "description": "Encouraging creativity and supporting ideas that change the world. Creating an ecosystem where entrepreneurs thrive."
+    },
+    {
+      "id": 3,
+      "number": "03",
+      "title": "TECHNOLOGY",
+      "icon": "💻",
+      "description": "Building a strong digital economy and tech industry. Investing in infrastructure, startups and digital transformation."
+    },
+    {
+      "id": 4,
+      "number": "04",
+      "title": "SUSTAINABILITY",
+      "icon": "🌱",
+      "description": "A green, clean and sustainable future for our planet. Transitioning to renewable energy and green practices."
+    },
+    {
+      "id": 5,
+      "number": "05",
+      "title": "UNITY",
+      "icon": "🤝",
+      "description": "A united society stronger together. Building bridges and fostering collaboration across all communities."
+    },
+    {
+      "id": 6,
+      "number": "06",
+      "title": "PROSPERITY",
+      "icon": "📈",
+      "description": "Creating opportunities for economic growth and a better life. Building prosperity and opportunities for all."
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "AI Innovation Hub",
+      "icon": "🤖",
+      "description": "Empowering startups and developing AI solutions. Creating a center of excellence for artificial intelligence.",
+      "link": "#"
+    },
+    {
+      "id": 2,
+      "title": "Prishtina Smart City",
+      "icon": "🏙️",
+      "description": "Building a connected and intelligent capital city. Smart infrastructure and sustainable urban living.",
+      "link": "#"
+    },
+    {
+      "id": 3,
+      "title": "Green Energy Plan",
+      "icon": "⚡",
+      "description": "100% renewable energy vision for a sustainable Kosovo. Investing in solar, wind and clean energy.",
+      "link": "#"
+    },
+    {
+      "id": 4,
+      "title": "Digital Education",
+      "icon": "🎯",
+      "description": "Preparing the next generation for the digital world. Access to technology and digital literacy for all.",
+      "link": "#"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "date": "MAY 25, 2024",
+      "title": "Kosovo Launches AI Education Initiative for Future Leaders",
+      "description": "New program bringing AI and tech education to schools across the nation, empowering young innovators.",
+      "icon": "📚"
+    },
+    {
+      "id": 2,
+      "date": "MAY 6, 2024",
+      "title": "New Startup Fund to Empower Young Entrepreneurs",
+      "description": "Multi-million fund launched to support promising startups and innovative ventures across Kosovo.",
+      "icon": "💼"
+    },
+    {
+      "id": 3,
+      "date": "APR 25, 2024",
+      "title": "Tech Summit Prishtina 2024 Brings Global Innovators Together",
+      "description": "International conference bringing leaders and innovators from around the world to Kosovo.",
+      "icon": "🌍"
+    },
+    {
+      "id": 4,
+      "date": "APR 20, 2024",
+      "title": "Kosovo Moves Forward with Green Energy Mega Project",
+      "description": "New renewable energy initiative aims to achieve 100% clean energy by 2035.",
+      "icon": "♻️"
+    }
+  ],
+  "values": [
+    {
+      "id": 1,
+      "title": "FREEDOM",
+      "icon": "🦅",
+      "description": "We cherish our freedom and work hard to protect and expand it for all citizens."
+    },
+    {
+      "id": 2,
+      "title": "INTEGRITY",
+      "icon": "✔️",
+      "description": "We act with honesty and transparency, building trust through our actions and commitments."
+    },
+    {
+      "id": 3,
+      "title": "RESPECT",
+      "icon": "🙏",
+      "description": "We respect each other and our diverse backgrounds, celebrating our shared humanity."
+    },
+    {
+      "id": 4,
+      "title": "EXCELLENCE",
+      "icon": "⭐",
+      "description": "We strive for excellence in everything we do, pushing boundaries and achieving greatness."
+    }
+  ],
+  "stats": [
+    {
+      "id": 1,
+      "number": 2000000,
+      "label": "Young & Talented Population",
+      "icon": "👥"
+    },
+    {
+      "id": 2,
+      "number": 1000,
+      "label": "Startups & Growing Every Year",
+      "icon": "🚀"
+    },
+    {
+      "id": 3,
+      "label": "Tech Nation Goal",
+      "icon": "🏆",
+      "text": "TOP 10"
+    },
+    {
+      "id": 4,
+      "number": 50,
+      "label": "Global Partners Worldwide",
+      "icon": "🌍"
+    },
+    {
+      "id": 5,
+      "number": 100,
+      "label": "Green Energy Vision 2035",
+      "icon": "♻️"
+    }
+  ],
+  "contact": {
+    "email": "info@futureofkosova.com",
+    "phone": "+383 (0)43 123 456",
+    "location": "Prishtina, Kosovo"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "Vision",
+      "href": "#vision"
+    },
+    {
+      "label": "Pillars",
+      "href": "#pillars"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "News",
+      "href": "#news"
+    },
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "theme": {
+    "primary": "#0052cc",
+    "accent": "#00d4ff",
+    "gold": "#d4a574",
+    "dark": "#0a0e27",
+    "light": "#ffffff"
+  }
+}

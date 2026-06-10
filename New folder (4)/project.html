@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects — Kosovo Future</title>
+    <meta name="description" content="Discover the flagship initiatives shaping Kosovo's future — the Metro Network, Rivers & Lakes, Tech Parks, AI hubs, smart cities, and the interactive Kosovo 2050 innovation map.">
+    <meta property="og:title" content="Projects — Kosovo Future">
+    <meta property="og:type" content="website">
+    <link rel="shortcut icon" type="x-icon" href="Flag_of_Kosovo.svg (2).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function () { var t = localStorage.getItem('kf-theme') || 'dark'; document.documentElement.setAttribute('data-theme', t); })();</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<style>
+    .kosovo-map-section {
+        max-width: 1280px;
+        margin: 90px auto;
+        padding: 0 2rem;
+    }
+
+    .map-head {
+        text-align: center;
+        margin-bottom: 34px;
+    }
+
+    .map-sub {
+        color: var(--secondary-text);
+        max-width: 620px;
+        margin: 12px auto 0;
+        line-height: 1.7;
+    }
+
+    .map-wrap {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        gap: 20px;
+        padding: 20px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015));
+        border: 1px solid var(--panel-border);
+        backdrop-filter: blur(16px);
+    }
+
+    #map {
+        width: 100%;
+        height: 560px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, .1);
+        z-index: 1;
+    }
+
+    .city-info {
+        display: flex;
+        flex-direction: column;
+        max-height: 560px;
+        overflow-y: auto;
+        padding: 30px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .03);
+        border: 1px solid var(--panel-border);
+        color: var(--light-text);
+    }
+
+    .city-info::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .city-info::-webkit-scrollbar-thumb {
+        background: rgba(240, 180, 41, .4);
+        border-radius: 10px;
+    }
+
+    .ci-tag {
+        align-self: flex-start;
+        padding: 6px 14px;
+        margin-bottom: 16px;
+        border-radius: 30px;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: rgba(240, 180, 41, .12);
+        border: 1px solid rgba(240, 180, 41, .3);
+    }
+
+    .city-info h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 14px;
+        color: var(--light-text);
+    }
+
+    .city-info p {
+        color: var(--secondary-text);
+        line-height: 1.85;
+        font-size: .96rem;
+        white-space: pre-line;
+    }
+
+    .ci-default {
+        margin: auto;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .ci-default .ci-icon {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        margin: 0 auto 18px;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        color: var(--accent);
+        background: rgba(0, 229, 255, .1);
+        border: 1px solid rgba(0, 229, 255, .3);
+    }
+
+    /* custom glowing markers */
+    .map-pin-icon {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .map-pin {
+        display: block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--gold);
+        border: 2px solid #0c1426;
+        box-shadow: 0 0 0 4px rgba(240, 180, 41, .35), 0 2px 8px rgba(0, 0, 0, .35);
+        animation: pinPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pinPulse {
+
+        0%,
+        100% {
+            box-shadow: 0 0 0 4px rgba(240, 180, 41, .35), 0 2px 8px rgba(0, 0, 0, .35);
+        }
+
+        50% {
+            box-shadow: 0 0 0 9px rgba(240, 180, 41, 0), 0 2px 8px rgba(0, 0, 0, .35);
+        }
+    }
+
+    /* Leaflet light theming (!important beats Leaflet's own CSS, which loads after) */
+    .leaflet-container {
+        font-family: 'Inter', sans-serif;
+        background: #e9eef5;
+    }
+
+    .leaflet-popup-content-wrapper {
+        background: #ffffff !important;
+        color: #0c1426 !important;
+        border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .25);
+    }
+
+    .leaflet-popup-tip {
+        background: #ffffff !important;
+    }
+
+    .leaflet-popup-content {
+        color: #475569;
+        margin: 14px 16px;
+        line-height: 1.5;
+    }
+
+    .leaflet-popup-content b {
+        color: var(--gold-dark);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.05rem;
+    }
+
+    .leaflet-popup-close-button {
+        color: #94a3b8 !important;
+    }
+
+    .leaflet-control-zoom a {
+        background: #ffffff !important;
+        color: #0c1426 !important;
+        border-color: #d6deea !important;
+    }
+
+    .leaflet-control-zoom a:hover {
+        background: #f1f5fb !important;
+        color: var(--gold-dark) !important;
+    }
+
+    .leaflet-control-attribution {
+        background: rgba(255, 255, 255, .82) !important;
+        color: #64748b !important;
+    }
+
+    .leaflet-control-attribution a {
+        color: #0c1426 !important;
+    }
+
+    @media (max-width: 860px) {
+        .map-wrap {
+            grid-template-columns: 1fr;
+        }
+
+        #map {
+            height: 420px;
+        }
+
+        .city-info {
+            max-height: none;
+        }
+    }
+</style>
+
+
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+
+                <!-- SVG Animation -->
+                <svg class="stage" viewBox="0 0 98 108">
+                    <mask id="m">
+                        <rect width="10" height="10" fill="white" />
+                    </mask>
+
+                    <g class="col">
+                        <g class="box" mask="url(#m)">
+                            <circle cx="5" cy="5" r="5" />
+                        </g>
+                    </g>
+                </svg>
+
+                <span>Kosova</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="project.html" class="nav-link active" style="color:var(--gold)">PROJECTS</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="events.html" class="nav-link">EVENTS</a></li>
+                <li><a href="startups.html" class="nav-link">STARTUPS</a></li>
+                <li><a href="jobs.html" class="nav-link">JOBS</a></li>
+                <li><a href="future.html" class="nav-link">FUTURE</a></li>
+                <li><button id="langToggle" onclick="toggleLang()" class="nav-icon-btn">🇽🇰 SQ</button></li>
+                <li><button id="themeToggle" onclick="toggleTheme()" class="nav-icon-btn"><i
+                            class="fa-solid fa-moon"></i></button></li>
+                <li><a href="sign.html" class="cta-btn" id="joinBtn">Join</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Header Section -->
+    <section class="projects-header">
+        <div class="header-content">
+            <span class="page-badge"><span class="dot"></span> Our Work</span>
+            <h1 class="header-title reveal-on-scroll" data-reveal="bottom">
+                <span class="title-line">OUR</span>
+                <span class="title-line gold">PROJECTS</span>
+            </h1>
+            <p class="header-subtitle reveal-on-scroll" data-reveal="bottom" style="animation-delay: 0.2s">
+                Building today for tomorrow. Discover the initiatives shaping Kosovo's future.
+            </p>
+        </div>
+
+        <!-- Animated Lines -->
+        <svg class="header-decoration" viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <path d="M0,100 Q300,50 600,100 T1200,100" stroke="#d4a574" stroke-width="2" fill="none"
+                class="animated-path" />
+            <path d="M0,150 Q300,100 600,150 T1200,150" stroke="#00d4ff" stroke-width="1" fill="none"
+                class="animated-path" style="animation-delay: 0.2s" />
+        </svg>
+    </section>
+
+
+
+
+
+    <!-- ============ FLAGSHIP INITIATIVES (alternating showcases) ============ -->
+    <div class="showcase-heading">
+        <span class="page-badge"><span class="dot"></span> Flagship Initiatives</span>
+        <h2 class="section-title">Shaping Kosovo 2050</h2>
+    </div>
+
+    <section class="showcase showcase--metro reveal-on-scroll" data-reveal="bottom">
+        <div class="showcase-inner">
+            <div class="showcase-text">
+                <span class="sc-eyebrow"><i class="fa-solid fa-train-subway"></i> Future of Kosovo · 2050</span>
+                <h2>Kosovo <span class="sc-grad">Metro Network</span></h2>
+                <p>
+                    An AI-powered underground transportation system connecting every major
+                    city in Kosovo with ultra-fast, sustainable, and fully autonomous metro lines.
+                </p>
+                <ul class="showcase-features">
+                    <li><i class="fa-solid fa-gauge-high"></i> Ultra-fast autonomous lines</li>
+                    <li><i class="fa-solid fa-leaf"></i> Powered 100% by clean energy</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Every major city connected</li>
+                </ul>
+                <div class="showcase-actions">
+                    <button class="sc-btn">Explore Network</button>
+                    <button class="sc-btn ghost">View Stations</button>
+                </div>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="photo-box"><img src="ChatGPT Image Jun 3, 2026, 04_27_02 PM.png" alt="Metro Station"></div>
+                <div class="photo-box"><img src="kosovo_metro_2.png" alt="Metro Train"></div>
+                <div class="photo-box"><img src="kosovo_metro_3.png" alt="Underground Tunnel"></div>
+                <div class="photo-box"><img src="kosovo_metro_4.png" alt="Future Kosovo Metro"></div>
+            </div>
+        </div>
+
+        <div id="lightbox">
+            <span id="closeBtn">&times;</span>
+            <img id="lightboxImg">
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <section class="showcase showcase--water reverse reveal-on-scroll" data-reveal="bottom">
+        <div class="showcase-inner">
+            <div class="showcase-text">
+                <span class="sc-eyebrow"><i class="fa-solid fa-water"></i> Natural Kosovo · 2050</span>
+                <h2>Rivers &amp; <span class="sc-grad">Lakes of Kosovo</span></h2>
+                <p>
+                    Discover Kosovo's most beautiful rivers and lakes, protected and enhanced
+                    through sustainable environmental programs, eco-tourism, and smart water management.
+                </p>
+                <ul class="showcase-features">
+                    <li><i class="fa-solid fa-droplet"></i> Smart water management</li>
+                    <li><i class="fa-solid fa-tree"></i> Protected eco-tourism zones</li>
+                    <li><i class="fa-solid fa-recycle"></i> Sustainable conservation</li>
+                </ul>
+                <div class="showcase-actions">
+                    <button class="sc-btn">Explore Waters</button>
+                    <button class="sc-btn ghost">View Locations</button>
+                </div>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="water-card"><img src="ChatGPT Image Jun 3, 2026, 04_47_43 PM.png" alt="White Drin River">
+                </div>
+                <div class="water-card"><img src="Gemini_Generated_Image_53wt2d53wt2d53wt.png" alt="Batllava Lake">
+                </div>
+                <div class="water-card"><img src="Gemini_Generated_Image_53wt2d53wt2d53wt (2).png"
+                        alt="Lumbardhi River"></div>
+                <div class="water-card"><img src="Gemini_Generated_Image_wnhnovwnhnovwnhn.png" alt="Gazivoda Lake">
+                </div>
+            </div>
+        </div>
+
+        <div id="water-lightbox">
+            <span id="water-close">&times;</span>
+            <img id="water-image">
+        </div>
+    </section>
+
+
+
+
+
+    <section class="showcase showcase--tech reveal-on-scroll" data-reveal="bottom">
+        <div class="showcase-inner">
+            <div class="showcase-text">
+                <span class="sc-eyebrow"><i class="fa-solid fa-microchip"></i> Innovation Kosovo · 2050</span>
+                <h2>Kosovo <span class="sc-grad">Tech Parks</span></h2>
+                <p>
+                    Advanced innovation hubs bringing together startups, artificial intelligence,
+                    robotics, green technology, and world-class research centers across Kosovo.
+                </p>
+                <ul class="showcase-features">
+                    <li><i class="fa-solid fa-robot"></i> AI &amp; robotics labs</li>
+                    <li><i class="fa-solid fa-rocket"></i> Startup accelerators</li>
+                    <li><i class="fa-solid fa-flask"></i> World-class research centers</li>
+                </ul>
+                <div class="showcase-actions">
+                    <button class="sc-btn">Explore Parks</button>
+                    <button class="sc-btn ghost">View Startups</button>
+                </div>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="tech-card"><img
+                        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=800&auto=format&fit=crop"
+                        alt="Tech Park Office"></div>
+                <div class="tech-card"><img
+                        src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop"
+                        alt="Innovation Hub"></div>
+                <div class="tech-card"><img
+                        src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop"
+                        alt="Research Lab"></div>
+                <div class="tech-card"><img
+                        src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?q=80&w=800&auto=format&fit=crop"
+                        alt="Startup Workspace"></div>
+            </div>
+        </div>
+
+        <div id="tech-lightbox">
+            <span id="tech-close">&times;</span>
+            <img id="tech-image">
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+    <section class="kosovo-map-section">
+
+        <div class="map-head">
+            <span class="page-badge"><span class="dot"></span> Interactive Map</span>
+            <h2 class="section-title">Kosovo 2050 · Innovation Hubs</h2>
+            <p class="map-sub">Explore how every major city transforms by 2050 — tap a glowing marker
+                to reveal its role in Kosovo's future.</p>
+        </div>
+
+        <div class="map-wrap">
+            <div id="map"></div>
+
+            <aside id="cityInfo" class="city-info">
+                <div class="ci-default">
+                    <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>Select a city</h3>
+                    <p>Click any glowing marker on the map to explore Kosovo's future innovation hubs.</p>
+                </div>
+            </aside>
+        </div>
+
+    </section>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <main class="main-content">
+
+        <div class="grid-container">
+
+            <a href="https://fixifyy.netlify.app/" class="bento-card wide">
+                <div class="card-image" style="background-image: url('fixifyyy.png');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">Enterprise SaaS Platform</div>
+                        <div class="card-sub">Next.js 14, TypeScript, PostgreSQL, AI Integration</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+
+            <a href="https://innovationacademy-ks.com/" class="bento-card">
+                <div class="card-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">E-Commerce Platform</div>
+                        <div class="card-sub">React, Node.js, MongoDB</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+
+
+            <a href="projects/ecommerce.html" class="bento-card">
+                <div class="card-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">E-Commerce Platform</div>
+                        <div class="card-sub">React, Node.js, MongoDB</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+
+
+            <a href="projects/ecommerce.html" class="bento-card">
+                <div class="card-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">E-Commerce Platform</div>
+                        <div class="card-sub">React, Node.js, MongoDB</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+
+
+
+            <a href="projects/ecommerce.html" class="bento-card">
+                <div class="card-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">E-Commerce Platform</div>
+                        <div class="card-sub">React, Node.js, MongoDB</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <a href="projects/ecommerce.html" class="bento-card">
+                <div class="card-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop');">
+                </div>
+
+                <div class="card-content">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+
+                    <div>
+                        <div class="card-title">E-Commerce Platform</div>
+                        <div class="card-sub">React, Node.js, MongoDB</div>
+                    </div>
+
+                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div class="bento-card wide"
+                style="min-height: 200px; flex-direction: row; align-items: center; gap: 32px; padding: 32px;">
+                <div style="flex:1; text-align: center;">
+                    <div style="font-size:48px; font-weight:900; color:var(--accent); margin-bottom:8px;">7+</div>
+                    <div style="color:var(--text-muted); font-size:15px;">Years Experience</div>
+                </div>
+                <div style="flex:1; text-align: center;">
+                    <div style="font-size:48px; font-weight:900; color:var(--text-main); margin-bottom:8px;">50+
+                    </div>
+                    <div style="color:var(--text-muted); font-size:15px;">Projects Completed</div>
+                </div>
+                <div style="flex:1; text-align: center;">
+                    <div style="font-size:48px; font-weight:900; color:var(--text-main); margin-bottom:8px;">100%
+                    </div>
+                    <div style="color:var(--text-muted); font-size:15px;">Client Satisfaction</div>
+                </div>
+                <div style="flex:1; text-align: center;">
+                    <div style="font-size:48px; font-weight:900; color:var(--text-main); margin-bottom:8px;">15+
+                    </div>
+                    <div style="color:var(--text-muted); font-size:15px;">Happy Clients</div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+    </div>
+
+    <br><br><br><br>
+
+
+
+
+
+
+
+
+
+
+    <!-- Category Filter (animated) -->
+    <section class="filter-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">
+                <span>ALL</span>
+                <span class="filter-indicator"></span>
+            </button>
+            <button class="filter-btn" data-filter="tech">
+                <span>TECHNOLOGY</span>
+                <span class="filter-indicator"></span>
+            </button>
+            <button class="filter-btn" data-filter="innovation">
+                <span>INNOVATION</span>
+                <span class="filter-indicator"></span>
+            </button>
+            <button class="filter-btn" data-filter="education">
+                <span>EDUCATION</span>
+                <span class="filter-indicator"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Projects Grid Section -->
+    <section class="projects-grid-section">
+        <div class="projects-container">
+            <!-- Project Card 1 -->
+            <div class="project-card reveal-on-scroll" data-reveal="left" data-category="tech">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">🤖</div>
+                    <span class="category-tag tech">TECHNOLOGY</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">AI Innovation Hub</h3>
+                    <p class="card-description">
+                        Creating a center of excellence for artificial intelligence research and development in the
+                        Balkans.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">📍 Prishtina</span>
+                        <span class="meta-item">💼 Active</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card reveal-on-scroll" data-reveal="bottom" data-category="tech">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">🏙️</div>
+                    <span class="category-tag tech">TECHNOLOGY</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Smart Prishtina 2030</h3>
+                    <p class="card-description">
+                        Building an intelligent capital with IoT solutions, smart infrastructure, and sustainable urban
+                        living.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">📍 Prishtina</span>
+                        <span class="meta-item">🚀 Launching 2025</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card reveal-on-scroll" data-reveal="right" data-category="innovation">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">⚡</div>
+                    <span class="category-tag innovation">INNOVATION</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Green Energy Future</h3>
+                    <p class="card-description">
+                        100% renewable energy transition. Solar, wind, and clean energy infrastructure for sustainable
+                        Kosovo.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">🌱 Sustainable</span>
+                        <span class="meta-item">📊 2035 Target</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- Project Card 4 -->
+            <div class="project-card reveal-on-scroll" data-reveal="left" data-category="education">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">🎓</div>
+                    <span class="category-tag education">EDUCATION</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Digital Education Initiative</h3>
+                    <p class="card-description">
+                        Preparing the next generation for the digital world with coding, AI, and tech literacy programs.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">👥 50K+ Students</span>
+                        <span class="meta-item">📚 Active</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- Project Card 5 -->
+            <div class="project-card reveal-on-scroll" data-reveal="bottom" data-category="innovation">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">🚀</div>
+                    <span class="category-tag innovation">INNOVATION</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Startup Ecosystem Fund</h3>
+                    <p class="card-description">
+                        Empowering entrepreneurs with funding, mentorship, and resources to build the next unicorn
+                        companies.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">💰 $50M Fund</span>
+                        <span class="meta-item">📈 Growing</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+
+            <!-- Project Card 6 -->
+            <div class="project-card reveal-on-scroll" data-reveal="right" data-category="tech">
+                <div class="card-image">
+                    <div class="image-overlay"></div>
+                    <div class="image-icon">🌐</div>
+                    <span class="category-tag tech">TECHNOLOGY</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Digital Infrastructure Network</h3>
+                    <p class="card-description">
+                        High-speed internet and 5G connectivity reaching every corner of Kosovo for digital inclusion.
+                    </p>
+                    <div class="card-meta">
+                        <span class="meta-item">📡 5G Ready</span>
+                        <span class="meta-item">🌐 Nationwide</span>
+                    </div>
+                    <a href="#" class="card-link">Discover More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <!-- Our Process -->
+
+
+    <section class="projects-stats">
+        <div class="stats-grid">
+            <div class="stat-box reveal-on-scroll" data-reveal="zoom">
+                <div class="stat-number">450+</div>
+                <div class="stat-desc">Startups Backed by ICK</div>
+            </div>
+            <div class="stat-box reveal-on-scroll" data-reveal="zoom" style="animation-delay: 0.1s">
+                <div class="stat-number">€99M+</div>
+                <div class="stat-desc">ICT Service Exports (2021)</div>
+            </div>
+            <div class="stat-box reveal-on-scroll" data-reveal="zoom" style="animation-delay: 0.2s">
+                <div class="stat-number">114%</div>
+                <div class="stat-desc">ICT Export Growth (2022)</div>
+            </div>
+            <div class="stat-box reveal-on-scroll" data-reveal="zoom" style="animation-delay: 0.3s">
+                <div class="stat-number">70%+</div>
+                <div class="stat-desc">Population Under Age 35</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section-alt">
+        <div class="cta-content reveal-on-scroll" data-reveal="zoom">
+            <h2>Your Project Could Be Next</h2>
+            <p>Have an innovative idea? We're looking for visionary entrepreneurs</p>
+            <button class="btn btn-large">SUBMIT YOUR IDEA</button>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h2>🇽🇰 Kosovo Future</h2>
+
+                <p>
+                    Building the next generation of innovators,
+                    startups, AI solutions, and digital leaders
+                    shaping Kosovo's future.
+                </p>
+
+                <div class="newsletter">
+
+                    <input type="email" placeholder="Enter your email">
+
+                    <button>
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Platform</h3>
+
+                <a href="#">Projects</a>
+                <a href="#">Developers</a>
+                <a href="#">Leaderboard</a>
+                <a href="#">Community</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+
+                <a href="#">Innovation Hub</a>
+                <a href="#">Events</a>
+                <a href="#">Startups</a>
+                <a href="#">Documentation</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+
+                <a href="#">About Us</a>
+                <a href="#">Partners</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <div class="footer-stats">
+
+                <div>
+                    <h4>450+</h4>
+                    <span>ICK Startups</span>
+                </div>
+
+                <div>
+                    <h4>96%</h4>
+                    <span>Internet Access</span>
+                </div>
+
+                <div>
+                    <h4>#1</h4>
+                    <span>Youngest in Europe</span>
+                </div>
+
+            </div>
+
+            <p>
+                © 2026 Kosovo Future. Designed for innovation,
+                technology and entrepreneurship.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="fx.js"></script>
+    <script src="global.js"></script>
+
+
+    <script>
+
+
+
+        const map = L.map('map', {
+            zoomControl: true,
+            scrollWheelZoom: false,
+            attributionControl: true
+        }).setView([42.58, 20.90], 9);
+
+        // Light themed map tiles (CARTO Positron) — clean and bright
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Custom glowing gold marker
+        const pinIcon = L.divIcon({
+            className: 'map-pin-icon',
+            html: '<span class="map-pin"></span>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
+            popupAnchor: [0, -12]
+        });
+        const cities = [
+
+            {
+                name: "Prishtina",
+                coords: [42.6629, 21.1655],
+                info: `
+    By 2050, Prishtina becomes the technological heart of Kosovo and one of the leading innovation centers in Southeast Europe.
+    The city hosts international AI companies, startup accelerators, research laboratories, and smart government services.
+    Autonomous public transportation, intelligent traffic systems, and digital healthcare improve everyday life.
+    Thousands of software engineers, data scientists, and entrepreneurs work in a thriving innovation ecosystem.
+    `
+            },
+
+            {
+                name: "Prizren",
+                coords: [42.2139, 20.7397],
+                info: `
+    Prizren evolves into Kosovo's Smart Tourism Capital.
+    Visitors use augmented reality glasses to explore historical landmarks and cultural sites.
+    AI-powered guides provide personalized experiences in multiple languages.
+    The city combines cultural heritage with cutting-edge technology while remaining one of the most attractive destinations in the Balkans.
+    `
+            },
+
+            {
+                name: "Peja",
+                coords: [42.6591, 20.2883],
+                info: `
+    Peja becomes Kosovo's Green Energy Center.
+    Massive solar parks, wind farms, and smart energy grids power homes and businesses.
+    Universities and research centers develop next-generation renewable energy solutions.
+    The city is recognized internationally as a model for sustainable development and environmental innovation.
+    `
+            },
+
+            {
+                name: "Gjilan",
+                coords: [42.4635, 21.4694],
+                info: `
+    Gjilan transforms into a Robotics and Manufacturing Hub.
+    Advanced factories use automation, artificial intelligence, and robotics to increase efficiency.
+    Engineering students work alongside technology companies to develop innovative industrial solutions.
+    The city exports high-tech products throughout Europe.
+    `
+            },
+
+            {
+                name: "Mitrovica",
+                coords: [42.8914, 20.8660],
+                info: `
+    Mitrovica becomes a major center for industrial technology and engineering.
+    Modern manufacturing facilities produce advanced equipment using AI-powered production systems.
+    Research institutes collaborate with international partners on engineering and infrastructure projects.
+    `
+            },
+
+            {
+                name: "Ferizaj",
+                coords: [42.3702, 21.1553],
+                info: `
+    Ferizaj becomes Kosovo's Smart Mobility City.
+    Electric transportation, autonomous buses, and intelligent road networks connect the region efficiently.
+    Smart sensors reduce congestion and improve safety while supporting environmentally friendly transportation.
+    `
+            },
+
+            {
+                name: "Gjakova",
+                coords: [42.3803, 20.4308],
+                info: `
+    Gjakova develops into a Creative Technology and Gaming Hub.
+    Local studios create internationally successful video games, animations, and digital media products.
+    Creative industries become a major source of employment and economic growth.
+    `
+            },
+
+            {
+                name: "Podujeva",
+                coords: [42.9106, 21.1930],
+                info: `
+    Podujeva leads the AgriTech revolution in Kosovo.
+    AI systems monitor crops, drones manage agricultural fields, and smart irrigation improves productivity.
+    Farmers use technology to maximize efficiency while protecting natural resources.
+    `
+            },
+
+            {
+                name: "Vushtrri",
+                coords: [42.8231, 20.9675],
+                info: `
+    Vushtrri becomes Kosovo's Cybersecurity Capital.
+    National security centers, technology companies, and research institutions work together to protect digital infrastructure.
+    The city trains cybersecurity experts who support organizations across Europe.
+    `
+            },
+
+            {
+                name: "Rahovec",
+                coords: [42.3990, 20.6540],
+                info: `
+    Rahovec combines its winemaking tradition with modern technology.
+    Smart vineyards use sensors, AI, and climate analysis to improve quality and sustainability.
+    Kosovo's wine industry gains international recognition through innovation and exports.
+    `
+            }
+
+        ];
+
+        cities.forEach(city => {
+
+            const marker = L.marker(city.coords, { icon: pinIcon }).addTo(map);
+
+            marker.bindPopup(`
+        <b>${city.name}</b><br>
+        <span style="color:#64748b;font-size:.85rem;">Click to view its 2050 vision →</span>
+    `);
+
+            marker.on("click", () => {
+
+                document.getElementById("cityInfo").innerHTML = `
+            <span class="ci-tag">Kosovo 2050</span>
+            <h3>${city.name}</h3>
+            <p>${city.info.trim()}</p>
+        `;
+
+                map.flyTo(city.coords, 11, {
+                    duration: 1.6
+                });
+
+            });
+
+        });
+
+
+
+        const photos = document.querySelectorAll(".photo-box img");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const closeBtn = document.getElementById("closeBtn");
+
+        photos.forEach(photo => {
+            photo.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboxImg.src = photo.src;
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            lightbox.style.display = "none";
+        });
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = "none";
+            }
+        });
+
+
+
+
+
+
+
+        const lightbox2 = document.getElementById("water-lightbox");
+        const lightboxImg2 = document.getElementById("water-image");
+        const closeBtn2 = document.getElementById("water-close");
+
+        const photos2 = document.querySelectorAll(".water-card img");
+
+        photos2.forEach(photo => {
+            photo.addEventListener("click", () => {
+                lightbox2.style.display = "flex";
+                lightboxImg2.src = photo.src;
+            });
+        });
+
+        closeBtn2.addEventListener("click", () => {
+            lightbox2.style.display = "none";
+        });
+
+        lightbox2.addEventListener("click", (e) => {
+            if (e.target === lightbox2) {
+                lightbox2.style.display = "none";
+            }
+        });
+
+
+
+        const techLightbox = document.getElementById("tech-lightbox");
+        const techImage = document.getElementById("tech-image");
+        const techClose = document.getElementById("tech-close");
+
+        document.querySelectorAll(".tech-card img").forEach(img => {
+
+            img.addEventListener("click", () => {
+                techLightbox.style.display = "flex";
+                techImage.src = img.src;
+            });
+
+        });
+
+        techClose.addEventListener("click", () => {
+            techLightbox.style.display = "none";
+        });
+
+        techLightbox.addEventListener("click", (e) => {
+            if (e.target === techLightbox) {
+                techLightbox.style.display = "none";
+            }
+        });
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

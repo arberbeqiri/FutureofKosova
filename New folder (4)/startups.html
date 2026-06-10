@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startups — Kosovo Future</title>
+    <meta name="description" content="Discover the innovative companies being built in Kosovo — from AI and FinTech to GreenTech and Education. Kosovo's next unicorns start here.">
+    <meta property="og:title" content="Startups — Kosovo Future">
+    <meta property="og:type" content="website">
+    <link rel="shortcut icon" type="x-icon" href="Flag_of_Kosovo.svg (2).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){ var t=localStorage.getItem('kf-theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();</script>
+    <style>
+        .page-hero { padding: 160px 2rem 80px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .page-hero h1 { font-size: clamp(2.5rem,5vw,4rem); font-weight: 900; letter-spacing: -2px; margin-bottom: 18px; }
+        .page-hero p { color: var(--secondary-text); font-size: 1.1rem; line-height: 1.8; }
+
+        .s-stats { max-width: 1100px; margin: 0 auto 60px; padding: 0 2rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 18px; }
+        .s-stat { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 24px; text-align: center; }
+        .s-stat .n { font-family: 'Space Grotesk',sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg,var(--gold),var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .s-stat .l { color: var(--secondary-text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .s-filter { max-width: 1100px; margin: 0 auto 36px; padding: 0 2rem; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .s-search { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; padding: 11px 18px; background: var(--card-bg); border: 1px solid var(--panel-border); border-radius: 50px; }
+        .s-search input { flex: 1; background: none; border: none; outline: none; color: var(--light-text); font-family: 'Inter',sans-serif; font-size: 0.9rem; }
+        .s-search input::placeholder { color: var(--secondary-text); }
+        .sf-btn { padding: 9px 20px; border-radius: 50px; border: 1px solid var(--panel-border); background: var(--card-bg); color: var(--secondary-text); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+        .sf-btn:hover, .sf-btn.active { background: rgba(240,180,41,0.14); color: var(--gold); border-color: rgba(240,180,41,0.4); }
+
+        .s-grid { max-width: 1100px; margin: 0 auto; padding: 0 2rem 100px; display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 22px; }
+        .su-card { background: var(--card-bg); border: 1px solid var(--panel-border); border-radius: 22px; padding: 26px; backdrop-filter: blur(14px); transition: all 0.35s; position: relative; overflow: hidden; }
+        .su-card::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,var(--gold),var(--accent)); transform: scaleX(0); transition: transform 0.4s; }
+        .su-card:hover::after { transform: scaleX(1); }
+        .su-card:hover { transform: translateY(-8px); border-color: rgba(240,180,41,0.4); box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
+        .su-top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+        .su-logo { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; flex-shrink: 0; background: linear-gradient(135deg,rgba(0,229,255,0.14),rgba(240,180,41,0.1)); }
+        .su-name { font-size: 1.15rem; font-weight: 700; }
+        .su-sector { font-size: 0.75rem; color: var(--secondary-text); }
+        .su-desc { color: var(--secondary-text); font-size: 0.88rem; line-height: 1.7; margin-bottom: 18px; }
+        .su-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .su-tag { padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tag-ai { color: var(--accent); background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25); }
+        .tag-fin { color: #34d399; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25); }
+        .tag-ed { color: var(--gold); background: rgba(240,180,41,0.1); border: 1px solid rgba(240,180,41,0.25); }
+        .tag-health { color: #f472b6; background: rgba(244,114,182,0.1); border: 1px solid rgba(244,114,182,0.25); }
+        .tag-green { color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); }
+        .tag-sec { color: #fb923c; background: rgba(251,146,60,0.1); border: 1px solid rgba(251,146,60,0.25); }
+        .su-footer { display: flex; align-items: center; justify-content: space-between; }
+        .su-stage { font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+        .stage-seed { color: var(--gold); background: rgba(240,180,41,0.12); border: 1px solid rgba(240,180,41,0.3); }
+        .stage-series { color: var(--accent); background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.3); }
+        .stage-pre { color: #a78bfa; background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.3); }
+        .stage-boot { color: #34d399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); }
+        .su-link { color: var(--accent); font-size: 0.8rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 5px; transition: gap 0.2s; }
+        .su-link:hover { gap: 9px; }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"><div class="gradient-1"></div><div class="gradient-2"></div><div class="gradient-3"></div></div>
+    <div class="cursor"></div><div class="cursor-trail"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">
+                <svg class="stage" viewBox="0 0 98 108"><mask id="m"><rect width="10" height="10" fill="white"/></mask><g class="col"><g class="box" mask="url(#m)"><circle cx="5" cy="5" r="5"/></g></g></svg>
+                <span>Kosova</span>
+            </a></div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="project.html" class="nav-link">PROJECTS</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="events.html" class="nav-link">EVENTS</a></li>
+                <li><a href="startups.html" class="nav-link active" style="color:var(--gold)">STARTUPS</a></li>
+                <li><a href="jobs.html" class="nav-link">JOBS</a></li>
+                <li><a href="future.html" class="nav-link">FUTURE</a></li>
+                <li><button id="langToggle" onclick="toggleLang()" class="nav-icon-btn">🇽🇰 SQ</button></li>
+                <li><button id="themeToggle" onclick="toggleTheme()" class="nav-icon-btn"><i class="fa-solid fa-moon"></i></button></li>
+                <li><a href="sign.html" class="cta-btn" id="joinBtn">Join</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <span class="page-badge"><span class="dot"></span> Kosovo Ecosystem</span>
+        <h1>Kosovo <span style="background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Startups</span></h1>
+        <p>Meet the real companies building Kosovo's digital economy — from Gjirafa and Solaborate to Kutia and Formon. Backed by ICK and STIKK, Kosovo runs one of the fastest-growing tech ecosystems in the Balkans.</p>
+    </section>
+
+    <div class="s-stats">
+        <div class="s-stat"><div class="n">450+</div><div class="l">Startups Backed by ICK</div></div>
+        <div class="s-stat"><div class="n">96%</div><div class="l">Internet Penetration</div></div>
+        <div class="s-stat"><div class="n">85%</div><div class="l">ICT Firms That Export</div></div>
+        <div class="s-stat"><div class="n">#1</div><div class="l">Youngest Population in Europe</div></div>
+    </div>
+
+    <div class="s-filter">
+        <div class="s-search"><i class="fa-solid fa-magnifying-glass" style="color:var(--secondary-text)"></i><input type="text" id="startupSearch" placeholder="Search startups..." oninput="searchStartups(this.value)"></div>
+        <button class="sf-btn active" onclick="filterStartups('all',this)">All</button>
+        <button class="sf-btn" onclick="filterStartups('software',this)">Software</button>
+        <button class="sf-btn" onclick="filterStartups('internet',this)">Internet & E-commerce</button>
+        <button class="sf-btn" onclick="filterStartups('health',this)">HealthTech</button>
+        <button class="sf-btn" onclick="filterStartups('hardware',this)">Hardware</button>
+        <button class="sf-btn" onclick="filterStartups('agri',this)">AgriTech</button>
+    </div>
+
+    <div class="s-grid" id="startupGrid">
+        <div class="su-card" data-cat="internet">
+            <div class="su-top"><div class="su-logo">🦒</div><div><div class="su-name">Gjirafa</div><div class="su-sector">Prishtina · Founded 2014</div></div></div>
+            <div class="su-desc">Search engine, e-commerce and video-streaming platform for the Albanian-speaking world — one of the best-funded tech startups in the region.</div>
+            <div class="su-tags"><span class="su-tag tag-ai">Internet</span><span class="su-tag tag-fin">E-commerce</span></div>
+            <div class="su-footer"><span class="su-stage stage-series">Scale-up</span><a href="https://gjirafa.com" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="health">
+            <div class="su-top"><div class="su-logo">🩺</div><div><div class="su-name">Solaborate</div><div class="su-sector">Prishtina · Founded 2013</div></div></div>
+            <div class="su-desc">Telehealth and AI platform powering HELLO Care — connected healthcare combining software, hardware and artificial intelligence.</div>
+            <div class="su-tags"><span class="su-tag tag-health">HealthTech</span><span class="su-tag tag-ai">AI</span></div>
+            <div class="su-footer"><span class="su-stage stage-series">Scale-up</span><a href="https://solaborate.com" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="software">
+            <div class="su-top"><div class="su-logo">💻</div><div><div class="su-name">Kutia</div><div class="su-sector">Prishtina · Founded 2014</div></div></div>
+            <div class="su-desc">Software engineering studio building custom digital products and platforms for clients across Europe and the United States.</div>
+            <div class="su-tags"><span class="su-tag tag-ed">Software</span><span class="su-tag tag-ed">Agency</span></div>
+            <div class="su-footer"><span class="su-stage stage-boot">Established</span><a href="https://kutia.net" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="hardware">
+            <div class="su-top"><div class="su-logo">🖨️</div><div><div class="su-name">Formon</div><div class="su-sector">Prishtina · Founded 2013</div></div></div>
+            <div class="su-desc">Maker of the Formon Core desktop 3D printer — shipped to customers in the US, UK, Germany, Canada and beyond.</div>
+            <div class="su-tags"><span class="su-tag tag-sec">Hardware</span><span class="su-tag tag-sec">3D Printing</span></div>
+            <div class="su-footer"><span class="su-stage stage-seed">Product</span><a href="https://www.formon3d.com" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="software">
+            <div class="su-top"><div class="su-logo">🏢</div><div><div class="su-name">Cacttus</div><div class="su-sector">Prishtina · Founded 2003</div></div></div>
+            <div class="su-desc">One of Kosovo's leading IT and enterprise software companies, delivering digital solutions to public and private sector clients.</div>
+            <div class="su-tags"><span class="su-tag tag-ed">IT</span><span class="su-tag tag-ed">Enterprise</span></div>
+            <div class="su-footer"><span class="su-stage stage-boot">Established</span><a href="https://cacttus.com" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="software">
+            <div class="su-top"><div class="su-logo">⭐</div><div><div class="su-name">StarLabs</div><div class="su-sector">Prishtina</div></div></div>
+            <div class="su-desc">Software development and ICT outsourcing agency delivering systems integration, business process outsourcing and managed IT services.</div>
+            <div class="su-tags"><span class="su-tag tag-ed">Software</span><span class="su-tag tag-ed">Outsourcing</span></div>
+            <div class="su-footer"><span class="su-stage stage-boot">Established</span><a href="https://www.linkedin.com/company/starlabspro" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="software">
+            <div class="su-top"><div class="su-logo">🚀</div><div><div class="su-name">Frakton</div><div class="su-sector">Prishtina</div></div></div>
+            <div class="su-desc">Software development company known for training interns into professional junior developers — building both products and local tech talent.</div>
+            <div class="su-tags"><span class="su-tag tag-ed">Software</span><span class="su-tag tag-ed">Talent</span></div>
+            <div class="su-footer"><span class="su-stage stage-boot">Established</span><a href="https://frakton.com" target="_blank" rel="noopener" class="su-link">Visit <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+
+        <div class="su-card" data-cat="agri">
+            <div class="su-top"><div class="su-logo">🦗</div><div><div class="su-name">GoBeyond</div><div class="su-sector">Kosovo</div></div></div>
+            <div class="su-desc">Food-tech startup pioneering sustainable insect-based protein, breeding mealworms as an eco-friendly alternative food source.</div>
+            <div class="su-tags"><span class="su-tag tag-green">AgriTech</span><span class="su-tag tag-green">Sustainability</span></div>
+            <div class="su-footer"><span class="su-stage stage-pre">Early Stage</span><a href="https://ickosovo.com" target="_blank" rel="noopener" class="su-link">Via ICK <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="fx.js"></script>
+    <script src="global.js"></script>
+    <script>
+        function filterStartups(cat, btn) {
+            document.querySelectorAll('.sf-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.su-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+            });
+        }
+        function searchStartups(val) {
+            const q = val.toLowerCase();
+            document.querySelectorAll('.su-card').forEach(card => {
+                card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosovo Future — Building the Future of Kosovo</title>
+    <meta name="description"
+        content="Kosovo Future is building the nation's digital future through innovation, artificial intelligence, startups, and a new generation of tech creators. Explore projects, events, startups, and jobs.">
+    <meta name="author" content="Kosovo Future">
+    <meta name="keywords"
+        content="Kosovo, technology, innovation, startups, AI, jobs, future, Prishtina, tech ecosystem">
+    <meta property="og:title" content="Kosovo Future — Building the Future of Kosovo">
+    <meta property="og:description"
+        content="Innovation, AI, startups and the next generation of Kosovo's tech ecosystem.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="Gemini_Generated_Image_v5gmy7v5gmy7v5gm.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="shortcut icon" type="x-icon" href="Flag_of_Kosovo.svg (2).png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f0b429">
+    <script>(function () { var t = localStorage.getItem('kf-theme') || 'dark'; document.documentElement.setAttribute('data-theme', t); })();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+</head>
+
+<body>
+
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+
+                <!-- SVG Animation -->
+                <svg class="stage" viewBox="0 0 98 108">
+                    <mask id="m">
+                        <rect width="10" height="10" fill="white" />
+                    </mask>
+
+                    <g class="col">
+                        <g class="box" mask="url(#m)">
+                            <circle cx="5" cy="5" r="5" />
+                        </g>
+                    </g>
+                </svg>
+
+                <span>Kosova</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active" style="color: var(--gold);"
+                        data-i18n="nav-home">HOME</a></li>
+                <li><a href="project.html" class="nav-link" data-i18n="nav-projects">PROJECTS</a></li>
+                <li><a href="about.html" class="nav-link" data-i18n="nav-about">ABOUT</a></li>
+                <li><a href="events.html" class="nav-link">EVENTS</a></li>
+                <li><a href="startups.html" class="nav-link">STARTUPS</a></li>
+                <li><a href="jobs.html" class="nav-link">JOBS</a></li>
+                <li><a href="future.html" class="nav-link">FUTURE</a></li>
+                <li><button id="langToggle" onclick="toggleLang()" class="nav-icon-btn" title="Toggle Language">🇽🇰
+                        SQ</button></li>
+                <li><button id="themeToggle" onclick="toggleTheme()" class="nav-icon-btn" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button></li>
+                <li><a href="sign.html" class="cta-btn" id="joinBtn" data-i18n="nav-join">Join</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Ticker -->
+    <div class="live-ticker-bar">
+        <span class="ticker-label"><i class="fa-solid fa-circle-dot"></i> LIVE</span>
+        <span id="liveTicker" style="transition:opacity 0.4s ease;">Loading...</span>
+    </div>
+
+    <!-- Social Share Bar -->
+    <div class="share-bar">
+        <span class="share-label"><i class="fa-solid fa-share-nodes"></i> Share</span>
+        <button class="share-btn" data-platform="twitter" title="Share on X"><i
+                class="fa-brands fa-x-twitter"></i></button>
+        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></button>
+        <button class="share-btn" data-platform="facebook" title="Share on Facebook"><i
+                class="fa-brands fa-facebook-f"></i></button>
+        <button class="share-btn" data-platform="copy" title="Copy link"><i class="fa-solid fa-link"></i></button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-subtitle animate-fade-in-up">
+                <span class="subtitle-text">THE FUTURE IS NOW</span>
+                <span class="subtitle-line"></span>
+            </div>
+
+
+            <h1 class="hero-title">
+                <span class="title-word" data-word="BUILDING">BUILDING</span>
+                <span class="title-word" data-word="THE">THE</span>
+                <span class="title-word" data-word="FUTURE">FUTURE</span>
+                <br>
+                <span class="title-word gold" data-word="OF">OF</span>
+                <span class="title-word gold" data-word="KOSOVO">KOSOVO</span>
+            </h1>
+
+            <p class="hero-description animate-fade-in-up" style="animation-delay: 0.2s">
+                Kosovo is shaping a bold digital future powered by innovation,
+                artificial intelligence, cybersecurity, smart infrastructure,
+                and a new generation of creators ready to transform Europe.
+            </p>
+
+            <div class="hero-actions animate-fade-in-up" style="animation-delay: 0.4s">
+                <a href="project.html" class="btn btn-primary">
+                    <span>EXPLORE PROJECTS</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('video').scrollIntoView({behavior: 'smooth'})">
+                    <span>▶ WATCH VISION</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Animated Hero Visual -->
+        <div class="hero-visual">
+
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+
+            <svg class="hero-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                        <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Animated Circle -->
+                <circle cx="200" cy="200" r="150" class="svg-circle" fill="none" stroke="url(#gradient)"
+                    stroke-width="2" />
+
+                <!-- Rotating Elements -->
+                <g class="rotating-group">
+                    <rect x="160" y="50" width="80" height="80" rx="10" class="svg-element" fill="none"
+                        stroke="#d4a574" />
+                    <circle cx="200" cy="350" r="30" class="svg-element" fill="none" stroke="#00d4ff" />
+                    <polygon points="200,80 280,200 200,320 120,200" class="svg-element" fill="none" stroke="#d4a574" />
+                </g>
+
+                <!-- Gradient Definition -->
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#d4a574;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <section class="future-info">
+
+        <div class="future-container">
+
+            <div class="future-text">
+                <h2>The Digital Rise Of Kosovo</h2>
+
+                <p>
+                    By 2030, Kosovo is expected to become one of the
+                    fastest-growing digital economies in the Balkans,
+                    powered by youth innovation, startups, and advanced
+                    technologies.
+                </p>
+
+                <p>
+                    Artificial intelligence, cybersecurity, robotics,
+                    and renewable energy will transform industries,
+                    education, healthcare, and public infrastructure.
+                </p>
+
+                <p>
+                    With one of the youngest populations in Europe,
+                    Kosovo has the potential to become a regional
+                    technology powerhouse connecting talent with
+                    global opportunities.
+                </p>
+            </div>
+
+            <div class="future-visual-cards">
+                <div class="fv-card">
+                    <span class="fv-icon"><i class="fa-solid fa-microchip"></i></span>
+                    <h4>AI & Tech</h4>
+                    <p>Leading innovation across the Balkans</p>
+                </div>
+                <div class="fv-card">
+                    <span class="fv-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <h4>Green Energy</h4>
+                    <p>100% renewable by 2040</p>
+                </div>
+                <div class="fv-card">
+                    <span class="fv-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <h4>Education</h4>
+                    <p>World-class tech learning programs</p>
+                </div>
+                <div class="fv-card">
+                    <span class="fv-icon"><i class="fa-solid fa-rocket"></i></span>
+                    <h4>Startups</h4>
+                    <p>1,000+ new ventures by 2030</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="marquee-wrapper">
+        <div class="marquee">
+            <div class="element"></div>
+        </div>
+    </div>
+
+    <!-- Floating Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item animate-scale-in" style="animation-delay: 0s">
+                <div class="stat-number" data-target="450+">0</div>
+                <div class="stat-label">Startups Backed by ICK</div>
+            </div>
+            <div class="stat-item animate-scale-in" style="animation-delay: 0.1s">
+                <div class="stat-number" data-target="96%">0</div>
+                <div class="stat-label">Internet Penetration</div>
+            </div>
+            <div class="stat-item animate-scale-in" style="animation-delay: 0.2s">
+                <div class="stat-number" data-target="85%">0</div>
+                <div class="stat-label">ICT Firms That Export</div>
+            </div>
+            <div class="stat-item animate-scale-in" style="animation-delay: 0.3s">
+                <div class="stat-number">#1</div>
+                <div class="stat-label">Youngest Population in Europe</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider Section -->
+    <section class="divider-section">
+        <h2 class="section-title">
+            The Pillars
+        </h2>
+        <svg class="divider-svg" viewBox="0 0 1200 100" preserveAspectRatio="none">
+            <path d="M0,50 Q300,0 600,50 T1200,50" stroke="#d4a574" stroke-width="2" fill="none" class="wave" />
+        </svg>
+    </section>
+
+    <!-- Pillars Showcase Section -->
+    <section class="pillars-showcase">
+        <div class="pillars-grid">
+            <div class="pillar-item reveal-on-scroll" data-reveal="left">
+                <div class="pillar-number">01</div>
+                <h3 class="pillar-title">EDUCATION</h3>
+                <p class="pillar-text">World-class learning for tomorrow's leaders</p>
+                <div class="pillar-icon">🎓</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="bottom">
+                <div class="pillar-number">02</div>
+                <h3 class="pillar-title">INNOVATION</h3>
+                <p class="pillar-text">Breakthrough ideas changing the world</p>
+                <div class="pillar-icon">💡</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="right">
+                <div class="pillar-number">03</div>
+                <h3 class="pillar-title">TECHNOLOGY</h3>
+                <p class="pillar-text">Digital transformation for all</p>
+                <div class="pillar-icon">💻</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="left">
+                <div class="pillar-number">04</div>
+                <h3 class="pillar-title">SUSTAINABILITY</h3>
+                <p class="pillar-text">Green future for generations</p>
+                <div class="pillar-icon">🌱</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="bottom">
+                <div class="pillar-number">05</div>
+                <h3 class="pillar-title">UNITY</h3>
+                <p class="pillar-text">Stronger together, always</p>
+                <div class="pillar-icon">🤝</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="right">
+                <div class="pillar-number">06</div>
+                <h3 class="pillar-title">PROSPERITY</h3>
+                <p class="pillar-text">Economic growth for all</p>
+                <div class="pillar-icon">📈</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="right">
+                <div class="pillar-number">07</div>
+                <h3 class="pillar-title">INTERNATIONAL COOPERATION</h3>
+                <p class="pillar-text">Economic growth for all</p>
+                <div class="pillar-icon">🌍</div>
+            </div>
+            <div class="pillar-item reveal-on-scroll" data-reveal="right">
+                <div class="pillar-number">08</div>
+                <h3 class="pillar-title">INFRASTRUCTURE</h3>
+                <p class="pillar-text">Economic growth for all</p>
+                <div class="pillar-icon">🏛️ </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section" id="video">
+        <div class="video-container">
+            <h2 class="video-title reveal-on-scroll" data-reveal="bottom">
+                <span class="text-gradient">OUR VISION</span>
+            </h2>
+            <div class="video-placeholder">
+
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/ex1G5MFXrFo?si=DUYUrVHhAW_VZtVR"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="innovation-section">
+        <span class="page-badge"><span class="dot"></span> Focus Areas</span>
+
+        <h2>
+            Why Kosovo Has Massive Potential
+        </h2>
+
+        <div class="innovation-grid">
+
+            <div class="innovation-box">
+                <h3>Young Population</h3>
+                <p>
+                    Kosovo has one of the youngest populations
+                    in Europe, creating huge innovation potential.
+                </p>
+            </div>
+
+            <div class="innovation-box">
+                <h3>Tech Education</h3>
+                <p>
+                    More students are entering programming,
+                    AI, cybersecurity, and software engineering.
+                </p>
+            </div>
+
+            <div class="innovation-box">
+                <h3>Startup Growth</h3>
+                <p>
+                    New digital businesses and creative startups
+                    are rapidly emerging every year.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- Focus Areas Section -->
+    <section class="focus-section">
+        <div class="section-head-center">
+            <span class="page-badge"><span class="dot"></span> Focus Areas</span>
+            <h2 class="section-title">Where We're Innovating</h2>
+            <p class="section-lead">Six high-impact sectors driving Kosovo's transformation into a regional technology
+                leader.</p>
+        </div>
+
+        <div class="focus-grid">
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-brain"></i></div>
+                <h3>Artificial Intelligence</h3>
+                <p>Building AI labs, language models, and automation that power smarter public services.</p>
+            </div>
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Cybersecurity</h3>
+                <p>Protecting digital infrastructure and training a new generation of security experts.</p>
+            </div>
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-solar-panel"></i></div>
+                <h3>Green Energy</h3>
+                <p>Solar, wind, and smart grids driving Kosovo toward a fully renewable future.</p>
+            </div>
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-coins"></i></div>
+                <h3>FinTech</h3>
+                <p>Digital banking, payments, and blockchain unlocking a cashless economy.</p>
+            </div>
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-heart-pulse"></i></div>
+                <h3>HealthTech</h3>
+                <p>AI diagnostics, telemedicine, and digital health records for every citizen.</p>
+            </div>
+            <div class="focus-card">
+                <div class="focus-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>EdTech</h3>
+                <p>Coding schools, online learning, and future-ready skills for the youth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-head-center">
+            <span class="page-badge"><span class="dot"></span> Voices</span>
+            <h2 class="section-title">What People Say</h2>
+            <p class="section-lead">Founders, students, and leaders building Kosovo's digital future.</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <figure class="testimonial">
+                <div class="quote-mark">“</div>
+                <blockquote>Kosovo has the youngest, most ambitious tech talent in the Balkans. The momentum here is
+                    unlike anywhere else in the region.</blockquote>
+                <figcaption>
+                    <div class="t-avatar">AK</div>
+                    <div class="t-meta"><strong>Arben Krasniqi</strong><span>Startup Founder</span></div>
+                </figcaption>
+            </figure>
+            <figure class="testimonial">
+                <div class="quote-mark">“</div>
+                <blockquote>From coding bootcamps to AI research, the opportunities for young engineers have exploded in
+                    just a few years.</blockquote>
+                <figcaption>
+                    <div class="t-avatar">EH</div>
+                    <div class="t-meta"><strong>Elira Hoxha</strong><span>Software Engineer</span></div>
+                </figcaption>
+            </figure>
+            <figure class="testimonial">
+                <div class="quote-mark">“</div>
+                <blockquote>Investing in Kosovo's innovation ecosystem is investing in Europe's next technology success
+                    story.</blockquote>
+                <figcaption>
+                    <div class="t-avatar">DB</div>
+                    <div class="t-meta"><strong>Drin Berisha</strong><span>Tech Investor</span></div>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- CTA Section with Animated Background -->
+    <section class="cta-section">
+        <div class="cta-content reveal-on-scroll" data-reveal="zoom">
+            <h2 class="cta-title">
+                <span class="cta-word">JOIN</span>
+                <span class="cta-word">THE</span>
+                <span class="cta-word">MOVEMENT</span>
+            </h2>
+            <p class="cta-subtitle">Be part of building the future of Kosovo</p>
+            <a href="sign.html" class="btn btn-primary btn-large">START YOUR JOURNEY <span class="btn-icon">→</span></a>
+        </div>
+        <canvas id="particleCanvas"></canvas>
+    </section>
+
+
+
+
+
+    <section class="kosovo-timeline">
+
+        <h2 class="section-title">
+            Kosovo Vision 2025 → 2050
+        </h2>
+
+        <div class="timeline-grid">
+
+            <div class="timeline-card">
+                <span>2025</span>
+                <h3>Digital Expansion</h3>
+                <p>
+                    Rapid growth of startups, coding schools,
+                    and technology communities.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <span>2030</span>
+                <h3>AI Integration</h3>
+                <p>
+                    Artificial intelligence integrated into
+                    healthcare, education, and transportation.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <span>2040</span>
+                <h3>Smart Infrastructure</h3>
+                <p>
+                    Smart cities powered by clean energy,
+                    automation, and digital services.
+                </p>
+            </div>
+
+            <div class="timeline-card">
+                <span>2050</span>
+                <h3>European Innovation Hub</h3>
+                <p>
+                    Kosovo becomes a major center for
+                    innovation and advanced technology.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="section-head-center">
+            <span class="page-badge"><span class="dot"></span> FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-lead">Everything you need to know about the movement and how to get involved.</p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>What is Future of Kosovo?<i class="fa-solid fa-plus"></i></summary>
+                <p>It's a movement and platform showcasing Kosovo's rise as a technology and innovation hub —
+                    connecting students, developers, startups, and investors building the country's digital future.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Who can join the community?<i class="fa-solid fa-plus"></i></summary>
+                <p>Anyone — students, engineers, designers, entrepreneurs, or simply people passionate about Kosovo's
+                    future. Whatever your background, there's a place for your ideas here.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Does it cost anything to participate?<i class="fa-solid fa-plus"></i></summary>
+                <p>No. Joining the community, sharing projects, and accessing resources is completely free. We're
+                    focused on growing the ecosystem, not gatekeeping it.</p>
+            </details>
+            <details class="faq-item">
+                <summary>How can I showcase my project?<i class="fa-solid fa-plus"></i></summary>
+                <p>Create an account, head to your dashboard, and upload your project with a short description.
+                    Selected projects are featured across the platform.</p>
+            </details>
+            <details class="faq-item">
+                <summary>How can companies or investors get involved?<i class="fa-solid fa-plus"></i></summary>
+                <p>We partner with companies, universities, and investors who want to support Kosovo's innovation
+                    ecosystem. Reach out through the contact section to explore collaboration.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-glow"></div>
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h2>🇽🇰 Kosovo Future</h2>
+
+                <p>
+                    Building the next generation of innovators,
+                    startups, AI solutions, and digital leaders
+                    shaping Kosovo's future.
+                </p>
+
+                <div class="newsletter">
+
+                    <input type="email" placeholder="Enter your email">
+
+                    <button>
+                        Subscribe
+                    </button>
+
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Platform</h3>
+
+                <a href="#">Projects</a>
+                <a href="#">Developers</a>
+                <a href="#">Leaderboard</a>
+                <a href="#">Community</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+
+                <a href="#">Innovation Hub</a>
+                <a href="#">Events</a>
+                <a href="#">Startups</a>
+                <a href="#">Documentation</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+
+                <a href="#">About Us</a>
+                <a href="#">Partners</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <div class="footer-stats">
+
+                <div>
+                    <h4>450+</h4>
+                    <span>ICK Startups</span>
+                </div>
+
+                <div>
+                    <h4>96%</h4>
+                    <span>Internet Access</span>
+                </div>
+
+                <div>
+                    <h4>#1</h4>
+                    <span>Youngest in Europe</span>
+                </div>
+
+            </div>
+
+            <p>
+                © 2026 Kosovo Future. Designed for innovation,
+                technology and entrepreneurship.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="fx.js"></script>
+    <script src="global.js"></script>
+</body>
+
+</html>

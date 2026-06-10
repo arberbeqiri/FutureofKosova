@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Kosovo Future</title>
+    <link rel="shortcut icon" type="x-icon" href="Flag_of_Kosovo.svg (2).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>(function () { var t = localStorage.getItem('kf-theme') || 'dark'; document.documentElement.setAttribute('data-theme', t); })();</script>
+
+    <style>
+        :root {
+            --accent: #00e5ff;
+            --gold: #f0b429;
+            --gold-dark: #e07c00;
+            --dark-bg: #060e1f;
+            --dark-secondary: #0a1426;
+            --text-main: #f0f4ff;
+            --text-muted: #8fa6c8;
+            --text-dim: #5a7090;
+            --panel-bg: rgba(255, 255, 255, 0.04);
+            --panel-border: rgba(255, 255, 255, 0.09);
+            --gold-glow: rgba(240, 180, 41, 0.18);
+            --accent-glow: rgba(0, 229, 255, 0.16);
+            --green: #34d399;
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --sidebar-w: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(0, 229, 255, 0.07), transparent 40%),
+                radial-gradient(circle at 90% 100%, rgba(240, 180, 41, 0.07), transparent 42%),
+                linear-gradient(150deg, var(--dark-bg) 0%, var(--dark-secondary) 60%, #0f1b33 100%);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.15;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 26px 18px;
+            display: flex;
+            flex-direction: column;
+            background: rgba(8, 14, 30, 0.7);
+            border-right: 1px solid var(--panel-border);
+            backdrop-filter: blur(20px);
+            z-index: 60;
+        }
+
+        .s-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 6px 10px 26px;
+        }
+
+        .s-brand .grad {
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .s-section {
+            font-size: 0.68rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 14px 14px 8px;
+            font-weight: 700;
+        }
+
+        .s-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .s-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .s-link i {
+            width: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .s-link:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+        }
+
+        .s-link.active {
+            background: linear-gradient(135deg, rgba(240, 180, 41, 0.16), rgba(0, 229, 255, 0.05));
+            color: var(--gold);
+            border-color: rgba(240, 180, 41, 0.3);
+        }
+
+        .s-link .badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: #042;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .s-user {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+        }
+
+        .s-user .avatar {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        .s-user .su-meta {
+            min-width: 0;
+        }
+
+        .s-user .su-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .s-user .su-role {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .s-user .su-out {
+            margin-left: auto;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .s-user .su-out:hover {
+            color: #ff6b6b;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #060e1f;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* ============ MAIN ============ */
+        .main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 30px;
+            background: rgba(6, 14, 31, 0.8);
+            backdrop-filter: blur(20px) saturate(160%);
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .tb-greet h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .tb-greet h1 span {
+            color: var(--gold);
+        }
+
+        .tb-greet p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .search {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            width: 280px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 50px;
+        }
+
+        .search i {
+            color: var(--text-dim);
+        }
+
+        .search input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+        }
+
+        .search input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all 0.25s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .icon-btn .dot-badge {
+            position: absolute;
+            top: 9px;
+            right: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff5470;
+            border: 2px solid var(--dark-bg);
+        }
+
+        /* dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            padding: 6px 12px 6px 6px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .user-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .user-btn .chev {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.open .chev {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            position: absolute;
+            right: 0;
+            top: 56px;
+            width: 210px;
+            background: rgba(12, 20, 38, 0.98);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: 0.25s ease;
+            z-index: 80;
+        }
+
+        .dropdown-content.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dd-head {
+            padding: 15px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .dd-head .name {
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .dd-head .role {
+            color: var(--text-muted);
+            font-size: 0.76rem;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            padding: 12px 15px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-content a i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0, 229, 255, 0.08);
+            color: var(--accent);
+        }
+
+        .dropdown-content a#logout:hover {
+            background: rgba(255, 80, 80, 0.1);
+            color: #ff6b6b;
+        }
+
+        /* ============ CONTENT ============ */
+        .content {
+            padding: 28px 30px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .toast {
+            padding: 15px 20px;
+            border-radius: 14px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6effb0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        /* KPI cards */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .kpi {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s ease;
+        }
+
+        .kpi:hover {
+            transform: translateY(-5px);
+            border-color: rgba(240, 180, 41, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi .k-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .kpi .k-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(240, 180, 41, 0.12));
+            color: var(--accent);
+        }
+
+        .kpi .k-trend {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .kpi .k-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .kpi .k-lbl {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        /* layout grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            backdrop-filter: blur(14px);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .panel-head h3 {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-head h3 i {
+            color: var(--gold);
+        }
+
+        .panel-head .link {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .panel-head .link:hover {
+            text-decoration: underline;
+        }
+
+        /* project rows */
+        .proj {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px;
+            border-radius: 13px;
+            transition: background 0.2s;
+        }
+
+        .proj:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .proj+.proj {
+            border-top: 1px solid var(--panel-border);
+        }
+
+        .proj .p-ico {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--accent);
+            background: rgba(0, 229, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .proj .p-main {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .proj .p-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .proj .p-meta {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .proj .p-views {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .status {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .status.live {
+            color: var(--green);
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .status.review {
+            color: var(--gold);
+            background: rgba(240, 180, 41, 0.12);
+            border: 1px solid rgba(240, 180, 41, 0.3);
+        }
+
+        .status.draft {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-border);
+        }
+
+        /* leaderboard */
+        .lb {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 10px 8px;
+            border-radius: 11px;
+        }
+
+        .lb+.lb {
+            border-top: 1px solid var(--panel-border);
+        }
+
+        .lb.you {
+            background: rgba(240, 180, 41, 0.08);
+            border: 1px solid rgba(240, 180, 41, 0.25);
+        }
+
+        .lb .rank {
+            width: 22px;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .lb .rank.top {
+            color: var(--gold);
+        }
+
+        .lb .lb-av {
+            width: 34px;
+            height: 34px;
+            font-size: 0.78rem;
+        }
+
+        .lb .lb-name {
+            flex: 1;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .lb .lb-pts {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* activity */
+        .act {
+            display: flex;
+            gap: 13px;
+            padding: 11px 0;
+        }
+
+        .act+.act {
+            border-top: 1px solid var(--panel-border);
+        }
+
+        .act .a-ico {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+        }
+
+        .act .a-txt {
+            font-size: 0.85rem;
+        }
+
+        .act .a-txt b {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .act .a-time {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* goal ring */
+        .goal {
+            text-align: center;
+        }
+
+        .ring {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 6px auto 18px;
+            position: relative;
+            background: conic-gradient(var(--gold) 0% 60%, rgba(255, 255, 255, 0.07) 60% 100%);
+            display: grid;
+            place-items: center;
+        }
+
+        .ring::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            background: #0a1426;
+        }
+
+        .ring .ring-val {
+            position: relative;
+            z-index: 1;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .goal p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .goal .goal-strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* upload */
+        .upload-head {
+            margin-bottom: 22px;
+        }
+
+        .upload-head h3 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .upload-head p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 6px;
+        }
+
+        .upload-head .to {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        form {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            transition: all 0.25s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: rgba(0, 229, 255, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.08);
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%238fa6c8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+
+        select option {
+            background: #0c1426;
+        }
+
+        .file-drop {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px;
+            border: 1.5px dashed rgba(0, 229, 255, 0.35);
+            border-radius: 13px;
+            background: rgba(0, 229, 255, 0.03);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .file-drop:hover {
+            border-color: var(--accent);
+            background: rgba(0, 229, 255, 0.07);
+        }
+
+        .file-drop .fico {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .file-drop .ftext strong {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .file-drop .ftext span {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .file-drop input[type="file"] {
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 6px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #060e1f;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 26px var(--gold-glow);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(240, 180, 41, 0.45);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* mobile */
+        .overlay {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .app.nav-open .sidebar {
+                transform: translateX(0);
+            }
+
+            .app.nav-open .overlay {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 55;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .search {
+                width: auto;
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topbar {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+
+            .content {
+                padding: 18px 16px 50px;
+            }
+
+            .search {
+                display: none;
+            }
+
+            .tb-greet h1 {
+                font-size: 1.05rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===================== LIGHT MODE ===================== */
+        [data-theme="light"] {
+            --dark-bg: #f5f7ff;
+            --dark-secondary: #edf0fc;
+            --text-main: #0d1424;
+            --text-muted: #4a6080;
+            --text-dim: #8099b8;
+            --panel-bg: rgba(255, 255, 255, 0.8);
+            --panel-border: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="light"] body {
+            background:
+                radial-gradient(circle at 12% 0%, rgba(0, 180, 255, 0.07), transparent 40%),
+                radial-gradient(circle at 90% 100%, rgba(240, 180, 41, 0.08), transparent 42%),
+                linear-gradient(150deg, #eef1fc 0%, #e6ecf9 60%, #dce5f5 100%);
+            color: #0d1424;
+        }
+
+        [data-theme="light"] .sidebar {
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 2px 0 24px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .topbar {
+            background: rgba(245, 247, 255, 0.9);
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="light"] .s-link {
+            color: #4a6080;
+        }
+
+        [data-theme="light"] .s-link:hover {
+            background: rgba(0, 0, 0, 0.04);
+            color: #0d1424;
+        }
+
+        [data-theme="light"] .panel,
+        [data-theme="light"] .kpi {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-color: rgba(0, 0, 0, 0.1) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .kpi:hover {
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+        }
+
+        [data-theme="light"] .proj:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        [data-theme="light"] .icon-btn,
+        [data-theme="light"] .user-btn,
+        [data-theme="light"] .search {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="light"] .search input,
+        [data-theme="light"] input,
+        [data-theme="light"] textarea,
+        [data-theme="light"] select {
+            color: #0d1424;
+        }
+
+        [data-theme="light"] input[type="text"],
+        [data-theme="light"] input[type="email"],
+        [data-theme="light"] textarea,
+        [data-theme="light"] select {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        [data-theme="light"] .dropdown-content {
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        [data-theme="light"] .dropdown-content a {
+            color: #4a6080;
+        }
+
+        [data-theme="light"] .s-user {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="light"] .ring::before {
+            background: #eef1fc;
+        }
+
+        [data-theme="light"] .file-drop {
+            background: rgba(0, 180, 255, 0.04);
+        }
+
+        [data-theme="light"] select option {
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app" id="app">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="s-brand">🇽🇰 <span class="grad">Kosovo Future</span></div>
+
+            <div class="s-section">Menu</div>
+            <nav class="s-nav">
+                <a class="s-link active"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+                <a class="s-link" href="#myProjects"><i class="fa-solid fa-folder-open"></i> My Projects <span
+                        class="badge">8</span></a>
+                <a class="s-link" href="project.html"><i class="fa-solid fa-compass"></i> Explore</a>
+                <a class="s-link" href="events.html"><i class="fa-solid fa-calendar-days"></i> Events</a>
+                <a class="s-link" href="startups.html"><i class="fa-solid fa-building"></i> Startups</a>
+                <a class="s-link" href="jobs.html"><i class="fa-solid fa-briefcase"></i> Jobs</a>
+                <a class="s-link"><i class="fa-solid fa-trophy"></i> Leaderboard</a>
+                <a class="s-link"><i class="fa-solid fa-comment-dots"></i> Messages</a>
+            </nav>
+
+            <div class="s-section">Workspace</div>
+            <nav class="s-nav">
+                <a class="s-link" href="#upload"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Project</a>
+                <a class="s-link"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a class="s-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="s-user">
+                <span class="avatar" id="sideAvatar">U</span>
+                <div class="su-meta">
+                    <div class="su-name" id="sideName">User</div>
+                    <div class="su-role">Member</div>
+                </div>
+                <a href="sign.html" class="su-out" id="logoutSide" title="Sign out"><i
+                        class="fa-solid fa-arrow-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <div class="overlay" id="overlay"></div>
+
+        <!-- ===== MAIN ===== -->
+        <div class="main">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+
+                <div class="tb-greet">
+                    <h1><span id="greet">Welcome back</span>, <span id="user">User</span> 👋</h1>
+                    <p id="todayDate">Here's what's happening with your projects.</p>
+                </div>
+
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search projects, people...">
+                </div>
+
+                <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme"><i
+                        class="fa-solid fa-moon"></i></button>
+                <button class="icon-btn" title="Notifications"><i class="fa-regular fa-bell"></i><span
+                        class="dot-badge"></span></button>
+
+                <div class="dropdown" id="dropdown">
+                    <button class="user-btn" id="userBtn">
+                        <span class="avatar" id="avatar">U</span>
+                        <span id="username">User</span>
+                        <i class="fa-solid fa-chevron-down chev"></i>
+                    </button>
+                    <div class="dropdown-content" id="dropdownMenu">
+                        <div class="dd-head">
+                            <div class="name" id="ddName">User</div>
+                            <div class="role">Member · Kosovo Future</div>
+                        </div>
+                        <a href="#"><i class="fa-solid fa-user"></i> My Profile</a>
+                        <a href="#myProjects"><i class="fa-solid fa-folder-open"></i> My Projects</a>
+                        <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <a href="sign.html" id="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign
+                            Out</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <div class="toast" id="toast" style="display:none;">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Your project was sent successfully — thank you! We'll be in touch.</span>
+                </div>
+
+                <!-- KPI cards -->
+                <div class="kpi-row">
+                    <div class="kpi">
+                        <div class="k-top">
+                            <div class="k-ico"><i class="fa-solid fa-folder-open"></i></div>
+                            <span class="k-trend"><i class="fa-solid fa-arrow-up"></i> +2</span>
+                        </div>
+                        <div class="k-num">8</div>
+                        <div class="k-lbl">My Projects</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="k-top">
+                            <div class="k-ico"><i class="fa-solid fa-eye"></i></div>
+                            <span class="k-trend"><i class="fa-solid fa-arrow-up"></i> +18%</span>
+                        </div>
+                        <div class="k-num">12.4K</div>
+                        <div class="k-lbl">Total Views</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="k-top">
+                            <div class="k-ico"><i class="fa-solid fa-heart"></i></div>
+                            <span class="k-trend"><i class="fa-solid fa-arrow-up"></i> +124</span>
+                        </div>
+                        <div class="k-num">1,280</div>
+                        <div class="k-lbl">Upvotes</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="k-top">
+                            <div class="k-ico"><i class="fa-solid fa-ranking-star"></i></div>
+                            <span class="k-trend"><i class="fa-solid fa-arrow-up"></i> 5</span>
+                        </div>
+                        <div class="k-num">#42</div>
+                        <div class="k-lbl">Global Rank</div>
+                    </div>
+                </div>
+
+                <!-- Widgets -->
+                <div class="grid-2">
+
+                    <!-- LEFT -->
+                    <div class="col">
+                        <div class="panel" id="myProjects">
+                            <div class="panel-head">
+                                <h3><i class="fa-solid fa-folder-open"></i> My Projects</h3>
+                                <span class="link"
+                                    onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">+
+                                    New</span>
+                            </div>
+
+                            <div class="proj">
+                                <div class="p-ico"><i class="fa-solid fa-traffic-light"></i></div>
+                                <div class="p-main">
+                                    <div class="p-name">AI Traffic System</div>
+                                    <div class="p-meta">Technology · updated 2h ago</div>
+                                </div>
+                                <span class="p-views">3.2K views</span>
+                                <span class="status live">Live</span>
+                            </div>
+                            <div class="proj">
+                                <div class="p-ico"><i class="fa-solid fa-solar-panel"></i></div>
+                                <div class="p-main">
+                                    <div class="p-name">Smart Energy Grid</div>
+                                    <div class="p-meta">Green Energy · updated 1d ago</div>
+                                </div>
+                                <span class="p-views">1.1K views</span>
+                                <span class="status review">In Review</span>
+                            </div>
+                            <div class="proj">
+                                <div class="p-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="p-main">
+                                    <div class="p-name">EduConnect Platform</div>
+                                    <div class="p-meta">Education · updated 3d ago</div>
+                                </div>
+                                <span class="p-views">5.4K views</span>
+                                <span class="status live">Live</span>
+                            </div>
+                            <div class="proj">
+                                <div class="p-ico"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <div class="p-main">
+                                    <div class="p-name">HealthAI Assistant</div>
+                                    <div class="p-meta">Artificial Intelligence · draft</div>
+                                </div>
+                                <span class="p-views">—</span>
+                                <span class="status draft">Draft</span>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-head">
+                                <h3><i class="fa-solid fa-wave-square"></i> Recent Activity</h3>
+                            </div>
+                            <div class="act">
+                                <div class="a-ico"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div>
+                                    <div class="a-txt">You uploaded <b>AI Traffic System</b></div>
+                                    <div class="a-time">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="act">
+                                <div class="a-ico"><i class="fa-solid fa-heart"></i></div>
+                                <div>
+                                    <div class="a-txt"><b>Elira H.</b> upvoted your project</div>
+                                    <div class="a-time">5 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="act">
+                                <div class="a-ico"><i class="fa-solid fa-comment"></i></div>
+                                <div>
+                                    <div class="a-txt">New comment on <b>EduConnect Platform</b></div>
+                                    <div class="a-time">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="act">
+                                <div class="a-ico"><i class="fa-solid fa-trophy"></i></div>
+                                <div>
+                                    <div class="a-txt">You reached the <b>Top 50</b> innovators 🎉</div>
+                                    <div class="a-time">2 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col">
+                        <div class="panel goal">
+                            <div class="panel-head">
+                                <h3><i class="fa-solid fa-bullseye"></i> Monthly Goal</h3>
+                            </div>
+                            <div class="ring"><span class="ring-val">60%</span></div>
+                            <p><span class="goal-strong">6 of 10</span> projects published</p>
+                            <p style="margin-top:4px; font-size:0.8rem;">Keep going — 4 more to hit your target!</p>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-head">
+                                <h3><i class="fa-solid fa-trophy"></i> Leaderboard</h3>
+                                <span class="link">This month</span>
+                            </div>
+                            <div class="lb"><span class="rank top">1</span><span class="avatar lb-av">AK</span><span
+                                    class="lb-name">Arben Krasniqi</span><span class="lb-pts">4,820</span></div>
+                            <div class="lb"><span class="rank top">2</span><span class="avatar lb-av">EH</span><span
+                                    class="lb-name">Elira Hoxha</span><span class="lb-pts">4,210</span></div>
+                            <div class="lb you"><span class="rank">3</span><span class="avatar lb-av"
+                                    id="lbAvatar">U</span><span class="lb-name" id="lbYou">You</span><span
+                                    class="lb-pts">3,640</span></div>
+                            <div class="lb"><span class="rank">4</span><span class="avatar lb-av">DB</span><span
+                                    class="lb-name">Drin Berisha</span><span class="lb-pts">3,120</span></div>
+                            <div class="lb"><span class="rank">5</span><span class="avatar lb-av">RM</span><span
+                                    class="lb-name">Rina Morina</span><span class="lb-pts">2,900</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Who's Online -->
+                <div class="panel" style="padding:20px 24px;">
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                        <span
+                            style="width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;flex-shrink:0;animation:pulseDot 1.6s infinite;"></span>
+                        <span id="whoOnline" style="font-size:0.88rem;font-weight:600;">Loading...</span>
+                        <span style="color:var(--text-dim);font-size:0.8rem;">— join the community →</span>
+                        <div style="margin-left:auto;display:flex;gap:-8px;">
+                            <span
+                                style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:grid;place-items:center;font-size:0.7rem;font-weight:700;color:#060e1f;border:2px solid var(--dark-secondary);">AK</span>
+                            <span
+                                style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#7c3aed);display:grid;place-items:center;font-size:0.7rem;font-weight:700;color:#fff;border:2px solid var(--dark-secondary);margin-left:-8px;">EH</span>
+                            <span
+                                style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#0095cc);display:grid;place-items:center;font-size:0.7rem;font-weight:700;color:#060e1f;border:2px solid var(--dark-secondary);margin-left:-8px;">DB</span>
+                            <span
+                                style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.1);display:grid;place-items:center;font-size:0.65rem;font-weight:700;color:var(--text-muted);border:2px solid var(--dark-secondary);margin-left:-8px;">+5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPLOAD -->
+                <section class="panel" id="upload">
+                    <div class="upload-head">
+                        <h3><i class="fa-solid fa-cloud-arrow-up" style="color:var(--accent)"></i> Share a New Project
+                        </h3>
+                        <p>Fill in the details and attach your files — it will be emailed straight to
+                            <span class="to">arberbeqiri71@gmail.com</span>.
+                        </p>
+                    </div>
+
+                    <!-- FormSubmit.co handles delivery + file attachment, no backend needed -->
+                    <form id="projectForm" action="https://formsubmit.co/arberbeqiri71@gmail.com" method="POST"
+                        enctype="multipart/form-data">
+
+                        <input type="hidden" name="_subject" value="🚀 New Project Upload — Kosovo Future">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" id="nextUrl" value="">
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Project Name</label>
+                                <input type="text" name="Project Name"
+                                    placeholder="e.g. AI Traffic System for Prishtina" required>
+                            </div>
+                            <div class="field">
+                                <label>Your Name</label>
+                                <input type="text" name="Submitted By" id="submitterName"
+                                    placeholder="Your name / username">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Your Email (so we can reply)</label>
+                                <input type="email" name="email" placeholder="you@example.com">
+                            </div>
+                            <div class="field">
+                                <label>Category</label>
+                                <select name="Category">
+                                    <option>Technology</option>
+                                    <option>Artificial Intelligence</option>
+                                    <option>Innovation</option>
+                                    <option>Education</option>
+                                    <option>Green Energy</option>
+                                    <option>Startup</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Description</label>
+                            <textarea name="Description" rows="5"
+                                placeholder="Tell us about your project, the problem it solves, and the tech behind it..."
+                                required></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label>Project File (zip, pdf, images, etc.)</label>
+                            <label class="file-drop" for="fileInput">
+                                <span class="fico"><i class="fa-solid fa-paperclip"></i></span>
+                                <span class="ftext">
+                                    <strong id="fileLabel">Click to attach your project file</strong>
+                                    <span>Max ~10 MB · It will be sent as an email attachment</span>
+                                </span>
+                                <input type="file" name="attachment" id="fileInput">
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Upload & Send Project
+                        </button>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- Require login ----
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.replace("sign.html");
+        }
+
+        // ---- Username everywhere ----
+        const username = localStorage.getItem("username") || "User";
+        const initial = (username.trim()[0] || "U").toUpperCase();
+
+        ["username", "user", "ddName", "sideName"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = username;
+        });
+        const lbYou = document.getElementById("lbYou");
+        if (lbYou) lbYou.textContent = username + " (You)";
+        ["avatar", "sideAvatar", "lbAvatar"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = initial;
+        });
+        document.getElementById("submitterName").value = username;
+
+        // ---- Time-based greeting + date ----
+        const h = new Date().getHours();
+        document.getElementById("greet").textContent =
+            h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+        document.getElementById("todayDate").textContent =
+            new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+        // ---- Dropdown ----
+        const dropdown = document.getElementById("dropdown");
+        const userBtn = document.getElementById("userBtn");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        userBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle("show");
+            dropdown.classList.toggle("open");
+        });
+        document.addEventListener("click", () => {
+            dropdownMenu.classList.remove("show");
+            dropdown.classList.remove("open");
+        });
+
+        // ---- Sidebar active state ----
+        document.querySelectorAll(".s-nav .s-link").forEach(link => {
+            link.addEventListener("click", function () {
+                const href = this.getAttribute("href");
+                if (href && href.endsWith(".html")) return;
+                document.querySelectorAll(".s-nav .s-link").forEach(l => l.classList.remove("active"));
+                this.classList.add("active");
+                document.getElementById("app").classList.remove("nav-open");
+            });
+        });
+
+        // ---- Mobile sidebar toggle ----
+        const app = document.getElementById("app");
+        document.getElementById("hamburger").addEventListener("click", () => app.classList.toggle("nav-open"));
+        document.getElementById("overlay").addEventListener("click", () => app.classList.remove("nav-open"));
+
+        // ---- Logout ----
+        function doLogout() {
+            localStorage.removeItem("username");
+            localStorage.removeItem("loggedIn");
+        }
+        document.getElementById("logout").addEventListener("click", doLogout);
+        document.getElementById("logoutSide").addEventListener("click", doLogout);
+
+        // ---- FormSubmit return URL ----
+        document.getElementById("nextUrl").value =
+            window.location.origin + window.location.pathname + "?sent=1";
+
+        // ---- File name ----
+        const fileInput = document.getElementById("fileInput");
+        const fileLabel = document.getElementById("fileLabel");
+        fileInput.addEventListener("change", () => {
+            fileLabel.textContent = fileInput.files.length ? fileInput.files[0].name : "Click to attach your project file";
+        });
+
+        // ---- Submitting state ----
+        document.getElementById("projectForm").addEventListener("submit", () => {
+            const btn = document.getElementById("submitBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+        });
+
+        // ---- Success banner ----
+        if (new URLSearchParams(window.location.search).get("sent") === "1") {
+            const toast = document.getElementById("toast");
+            toast.style.display = "flex";
+            history.replaceState({}, "", window.location.pathname);
+            toast.scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+
+    <script src="global.js"></script>
+</body>
+
+</html>

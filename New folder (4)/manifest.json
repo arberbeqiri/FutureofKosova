@@ -1,0 +1,17 @@
+{
+  "name": "Kosovo Future",
+  "short_name": "KosovoFuture",
+  "description": "Building the future of Kosovo through innovation, technology, and community.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#060e1f",
+  "theme_color": "#f0b429",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "Flag_of_Kosovo.svg (2).png", "sizes": "192x192", "type": "image/png" },
+    { "src": "Flag_of_Kosovo.svg (2).png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "categories": ["technology", "education", "business"],
+  "lang": "en",
+  "scope": "/"
+}
